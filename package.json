@@ -6,13 +6,15 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview --port 5174",
-    "export-choreo": "node ./scripts/export-choreo.js presets/choreo-default.json > export/output-mission.json"
+    "export-choreo": "node ./scripts/export-choreo.js presets/choreo-default.json"
   },
   "dependencies": {
-    "lit": "^2.7.5"
+    "lit": "^2.7.5",
+    "three": "^0.158.0"
   },
   "devDependencies": {
     "typescript": "^5.5.2",
-    "vite": "^5.0.0"
+    "vite": "^5.0.0",
+    "@types/three": "^0.156.3"
   }
 }

@@ -1,7 +1,8 @@
 import './styles.css'
 import { Swarm } from './app/Swarm'
-import { Choreography, ChoreoTimeline } from './app/Choreography'
+import { Choreography } from './app/Choreography'
 import { Exporter } from './app/Exporter'
+import { Preview3D } from './three/Preview'
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement
 const ctx = canvas.getContext('2d', { alpha: true })!
@@ -18,6 +19,7 @@ const toggleFollowBtn = document.getElementById('toggleFollow') as HTMLButtonEle
 const scatterBtn = document.getElementById('scatter') as HTMLButtonElement
 const exportBtn = document.getElementById('export') as HTMLButtonElement
 const resetBtn = document.getElementById('reset') as HTMLButtonElement
+const toggle3DBtn = document.getElementById('toggle3d') as HTMLButtonElement
 
 let W = 0, H = 0
 function resize(){ W = canvas.width = innerWidth; H = canvas.height = innerHeight }
@@ -25,13 +27,15 @@ addEventListener('resize', resize)
 resize()
 
 let swarm = new Swarm(ctx, W, H, Number(countEl.value))
+let preview: Preview3D | null = null
+let previewVisible = false
 
 countEl.addEventListener('input', (e)=>{
   const v = Number((e.target as HTMLInputElement).value)
   countVal.textContent = String(v)
   swarm.setCount(v)
 })
-formationEl.addEventListener('change', ()=> swarm.setFormation(formationEl.value))
+formationEl.addEventListener('change', ()=> swarm.setFormation(formationEl.value as any))
 speedEl.addEventListener('input', ()=>{ swarm.setSpeed(Number(speedEl.value)); speedVal.textContent = Number(speedEl.value).toFixed(1) })
 glowEl.addEventListener('input', ()=> swarm.setGlow(Number(glowEl.value)))
 trailsEl.addEventListener('change', ()=> swarm.setTrails(trailsEl.checked))
@@ -52,6 +56,16 @@ exportBtn.addEventListener('click', async ()=>{
   URL.revokeObjectURL(url)
 })
 
+toggle3DBtn.addEventListener('click', ()=>{
+  if (!preview){
+    preview = new Preview3D({ width: 480, height: 320 })
+    preview.setSwarm(swarm)
+  }
+  previewVisible = !previewVisible
+  preview.toggle(previewVisible)
+  toggle3DBtn.textContent = previewVisible ? 'Hide 3D' : 'Toggle 3D Preview'
+})
+
 // load preset and play
 fetch('/presets/choreo-default.json').then(r=>r.json()).then((c: Choreography)=>{
   swarm.loadChoreography(c)
@@ -65,6 +79,7 @@ function frame(now: number){
   swarm.resize(innerWidth, innerHeight)
   swarm.update(dt)
   swarm.render()
+  if (preview && previewVisible) preview.updateFromSwarm(swarm)
   requestAnimationFrame(frame)
 }
 requestAnimationFrame(frame)
