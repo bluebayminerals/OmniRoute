@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Drone Light Show — OmniRoute Prototype</title>
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <canvas id="stage"></canvas>
+  <aside class="controls">
+    <h3>Drone Light Show</h3>
+    <label>Count: <span id="countVal">60</span></label>
+    <input id="count" type="range" min="8" max="300" value="60" />
+    <label>Formation</label>
+    <select id="formation">
+      <option value="swarm">Swarm</option>
+      <option value="circle">Circle</option>
+      <option value="wave">Wave</option>
+      <option value="grid">Grid</option>
+    </select>
+    <label>Speed: <span id="speedVal">1.0</span>x</label>
+    <input id="speed" type="range" min="0.1" max="3" step="0.1" value="1" />
+    <label>Glow</label>
+    <input id="glow" type="range" min="0" max="40" value="14" />
+    <label>Trails</label>
+    <input id="trails" type="checkbox" checked />
+    <div class="buttons">
+      <button id="toggleFollow">Toggle Mouse Follow</button>
+      <button id="scatter">Scatter (Space)</button>
+      <button id="export">Export Mission</button>
+      <button id="reset">Reset</button>
+    </div>
+    <small>Move your mouse to attract drones. Click to lock/unlock target. Use controls to adjust vibe.</small>
+  </aside>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

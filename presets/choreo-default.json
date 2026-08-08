@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "name": "preset-01",
+    "origin": { "lat": 37.7749, "lon": -122.4194 },
+    "unitsPerMeter": 1
+  },
+  "timeline": [
+    { "time": 0, "formation": "circle", "duration": 8000, "params": { "radius": 30, "altitude": 20 } },
+    { "time": 8000, "formation": "swarm", "duration": 1000, "params": { "altitude": 18 } },
+    { "time": 9000, "formation": "wave", "duration": 6000, "params": { "amplitude": 12, "altitude": 22 } },
+    { "time": 15000, "formation": "grid", "duration": 8000, "params": { "cols": 8, "altitude": 18, "spacing": 4 } }
+  ]
+}

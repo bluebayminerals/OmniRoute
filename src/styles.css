@@ -1,0 +1,21 @@
+:root{
+  --panel-bg: rgba(12,12,14,0.7);
+  --accent: #6be4ff;
+  --muted: #bfc7d1;
+  --glass: rgba(255,255,255,0.06);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;background:#06070a;color:#e6eef6;overflow:hidden}
+#stage{display:block;width:100vw;height:100vh}
+.controls{
+  position:fixed; right:18px; top:18px; width:300px; padding:14px; border-radius:12px;
+  background:var(--panel-bg); backdrop-filter: blur(6px); box-shadow: 0 6px 30px rgba(0,0,0,0.6);
+  color:var(--muted); font-size:13px;
+}
+.controls h3{margin:0 0 8px 0; color:var(--accent); font-weight:600}
+.controls label{display:block;margin-top:8px}
+.controls input[type="range"]{width:100%; margin-top:6px}
+.controls select{width:100%; margin-top:6px; padding:6px; border-radius:6px; background:var(--glass); color:inherit; border:none}
+.controls .buttons{display:flex; gap:6px; margin-top:8px; flex-wrap:wrap}
+.controls button{flex:1;padding:8px;border-radius:8px;border:none;background:#0b6ff0;color:white;cursor:pointer}
+.controls small{display:block;margin-top:8px;color:#9aa6b9}
